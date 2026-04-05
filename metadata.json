@@ -1,0 +1,7 @@
+{
+  "name": "SoulEcho - 智能心理评估",
+  "description": "基于多模态输入的自动化心理评估系统，结合ISTDP引导与PHQ-8量表，提供安全、专业的沉浸式心理健康评估体验。",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
