@@ -144,11 +144,11 @@ const FeatureCard = ({ icon: Icon, title, desc, color, large }: FeatureCardProps
     </div>
     
     <div className="space-y-4 flex-1 relative z-10">
-      <h3 className="text-2xl font-display font-bold text-ocean-blue tracking-tight leading-tight group-hover:text-ocean-deep transition-colors">{title}</h3>
-      <p className="text-ocean-blue/60 font-medium leading-relaxed text-base text-balance group-hover:text-ocean-blue/80 transition-colors">{desc}</p>
+      <h3 className="text-2xl font-display font-bold text-slate-800 tracking-tight leading-tight group-hover:text-ocean-blue transition-colors">{title}</h3>
+      <p className="text-slate-500 font-medium leading-relaxed text-base text-balance group-hover:text-slate-600 transition-colors">{desc}</p>
     </div>
     
-    <div className="pt-8 flex items-center text-[9px] font-black text-ocean-blue/30 uppercase tracking-[0.4em] group-hover:text-ocean-blue/60 transition-all">
+    <div className="pt-8 flex items-center text-[9px] font-black text-ocean-blue/60 uppercase tracking-[0.4em] group-hover:text-ocean-blue transition-all">
       Explore Technology <ArrowRight size={12} className="ml-3 group-hover:translate-x-3 transition-transform duration-500" />
     </div>
   </motion.div>
@@ -164,11 +164,11 @@ const PHQProgress = ({ progress }: { progress: number }) => (
           initial={false}
           animate={{ 
             height: i < progress ? 32 : 8,
-            backgroundColor: i < progress ? "#FF9F1C" : "rgba(0, 75, 99, 0.08)"
+            backgroundColor: i < progress ? "#7B92FF" : "rgba(123, 146, 255, 0.08)"
           }}
           className={cn(
             "w-2 rounded-full transition-all duration-500",
-            i < progress && "shadow-[0_0_15px_rgba(255,159,28,0.5)]"
+            i < progress && "shadow-[0_0_15px_rgba(123,146,255,0.5)]"
           )} 
         />
       ))}
@@ -179,28 +179,28 @@ const PHQProgress = ({ progress }: { progress: number }) => (
 const Waveform = ({ isRecording }: { isRecording: boolean }) => (
   <div className="flex items-center justify-center space-x-1.5 h-12">
     {Array.from({ length: 16 }).map((_, i) => (
-      <motion.div
-        key={i}
-        animate={{ 
-          height: isRecording ? [10, 40, 15, 48, 10] : 10,
-          opacity: isRecording ? [0.4, 1, 0.6, 1, 0.4] : 0.2
-        }}
-        transition={{ 
-          repeat: Infinity, 
-          duration: 0.8, 
-          delay: i * 0.04,
-          ease: "easeInOut"
-        }}
-        className="w-1.5 bg-sunset-orange rounded-full"
-      />
+        <motion.div
+          key={i}
+          animate={{ 
+            height: isRecording ? [10, 40, 15, 48, 10] : 10,
+            opacity: isRecording ? [0.4, 1, 0.6, 1, 0.4] : 0.2
+          }}
+          transition={{ 
+            repeat: Infinity, 
+            duration: 0.8, 
+            delay: i * 0.04,
+            ease: "easeInOut"
+          }}
+          className="w-1.5 bg-ocean-blue rounded-full"
+        />
     ))}
   </div>
 );
 
 const ReferralSection = ({ score, onBook }: { score: number, onBook: (c: Counselor) => void }) => {
   const getLevel = () => {
-    if (score <= 9) return { label: '低风险', color: 'bg-green-500', advice: '建议使用自助工具进行日常维护。', type: 'self', icon: ShieldCheck };
-    if (score <= 14) return { label: '中度风险', color: 'bg-sunset-orange', advice: '建议预约在线心理咨询，进行深度探索。', type: 'online', icon: MessageSquare };
+    if (score <= 9) return { label: '低风险', color: 'bg-ocean-blue', advice: '建议使用自助工具进行日常维护。', type: 'self', icon: ShieldCheck };
+    if (score <= 14) return { label: '中度风险', color: 'bg-ocean-light', advice: '建议预约在线心理咨询，进行深度探索。', type: 'online', icon: MessageSquare };
     return { label: '高风险', color: 'bg-coral-pink', advice: '建议前往专业医疗机构进行临床诊断。', type: 'clinical', icon: AlertCircle };
   };
 
@@ -216,11 +216,11 @@ const ReferralSection = ({ score, onBook }: { score: number, onBook: (c: Counsel
               <level.icon size={28} />
             </div>
             <div>
-              <h3 className="text-2xl font-display font-bold text-ocean-blue tracking-tight">分级诊疗建议</h3>
-              <p className="text-[10px] text-ocean-blue/30 uppercase tracking-[0.4em] font-black">Graded Treatment Bridge</p>
+              <h3 className="text-2xl font-display font-bold text-slate-800 tracking-tight">分级诊疗建议</h3>
+              <p className="text-[10px] text-ocean-blue/60 uppercase tracking-[0.4em] font-black">Graded Treatment Bridge</p>
             </div>
           </div>
-          <p className="text-lg text-ocean-blue/70 leading-relaxed font-medium">
+          <p className="text-lg text-slate-600 leading-relaxed font-medium">
             根据您的评估结果（<span className="font-black text-ocean-blue">{score}分</span>），系统判定为 
             <span className={cn("font-black px-3 py-1 rounded-xl text-white mx-2 shadow-lg inline-block", level.color)}>{level.label}</span>。
             <span className="block mt-2 opacity-80">{level.advice}</span>
@@ -238,7 +238,7 @@ const ReferralSection = ({ score, onBook }: { score: number, onBook: (c: Counsel
                 { name: '大学附属精神科医院', dist: '5.1km' }
               ].map((h, i) => (
                 <div key={i} className="flex items-center justify-between p-5 bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm border border-white/50 group hover:scale-105 transition-all duration-500">
-                  <div className="text-sm font-bold text-ocean-blue">{h.name}</div>
+                  <div className="text-sm font-bold text-slate-800">{h.name}</div>
                   <div className="text-[10px] font-black text-ocean-blue/30 uppercase tracking-widest">{h.dist}</div>
                 </div>
               ))}
@@ -260,12 +260,12 @@ const ReferralSection = ({ score, onBook }: { score: number, onBook: (c: Counsel
               >
                 <div className="relative">
                   <img src={c.avatar} alt={c.name} className="w-16 h-16 rounded-2xl object-cover shadow-lg group-hover:scale-110 transition-transform duration-700" />
-                  <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-2 border-white rounded-full shadow-sm" />
+                  <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-ocean-blue border-2 border-white rounded-full shadow-sm" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="text-sm font-black text-ocean-blue tracking-tight">{c.name}</div>
-                  <div className="text-[10px] font-bold text-ocean-blue/30 truncate uppercase tracking-widest">{c.title}</div>
-                  <div className="mt-2 flex items-center text-[10px] font-black text-sunset-orange uppercase tracking-widest">
+                  <div className="text-sm font-black text-slate-800 tracking-tight">{c.name}</div>
+                  <div className="text-[10px] font-bold text-ocean-blue/40 truncate uppercase tracking-widest">{c.title}</div>
+                  <div className="mt-2 flex items-center text-[10px] font-black text-ocean-blue uppercase tracking-widest">
                     立即预约 <ArrowRight size={10} className="ml-1 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
@@ -466,12 +466,12 @@ export default function App() {
             animate={{ opacity: 1, x: 0 }}
             className="flex items-center space-x-3 group cursor-pointer"
           >
-            <div className="w-10 h-10 bg-gradient-to-br from-ocean-blue to-ocean-light rounded-xl flex items-center justify-center text-white shadow-2xl shadow-ocean-blue/20 group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
+            <div className="w-10 h-10 bg-gradient-to-br from-ocean-blue to-ocean-light rounded-xl flex items-center justify-center text-white shadow-2xl shadow-ocean-blue/30 group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
               <Cat size={24} />
             </div>
             <div className="flex flex-col">
-              <span className="text-xl font-display font-black tracking-tighter text-ocean-blue leading-none">SoulEcho</span>
-              <span className="text-[7px] font-black uppercase tracking-[0.4em] text-ocean-blue/30 mt-1">Acoustic Sanctuary</span>
+              <span className="text-xl font-display font-black tracking-tighter text-slate-800 leading-none">SoulEcho</span>
+              <span className="text-[7px] font-black uppercase tracking-[0.4em] text-ocean-blue/60 mt-1">Acoustic Sanctuary</span>
             </div>
           </motion.div>
           
@@ -517,9 +517,9 @@ export default function App() {
         {/* Hero Section */}
         <main className="flex-1 flex flex-col items-center pt-32 pb-32 px-6 relative">
           {/* Advanced Decorative Elements */}
-          <div className="absolute top-20 left-[-10%] w-[30rem] h-[30rem] bg-ocean-light/5 rounded-full blur-[140px] animate-pulse" />
-          <div className="absolute bottom-40 right-[-10%] w-[40rem] h-[40rem] bg-coral-pink/5 rounded-full blur-[160px] animate-pulse" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[50rem] h-[50rem] bg-amber-warm/5 rounded-full blur-[180px]" />
+          <div className="absolute top-20 left-[-10%] w-[30rem] h-[30rem] bg-ocean-blue/10 rounded-full blur-[140px] animate-pulse" />
+          <div className="absolute bottom-40 right-[-10%] w-[40rem] h-[40rem] bg-ocean-light/10 rounded-full blur-[160px] animate-pulse" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[50rem] h-[50rem] bg-amber-warm/10 rounded-full blur-[180px]" />
 
           <div className="max-w-5xl w-full text-center space-y-12 relative z-10">
             <motion.div 
@@ -528,15 +528,15 @@ export default function App() {
               transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
               className="relative inline-block"
             >
-              <div className="w-40 h-40 md:w-52 md:h-52 bg-white/40 backdrop-blur-3xl rounded-[3.5rem] flex items-center justify-center shadow-[0_60px_120px_-30px_rgba(38,84,38,0.15)] border border-white/60 animate-float relative overflow-hidden group intelligent-glow">
-                <div className="absolute inset-0 bg-gradient-to-tr from-sunset-orange/10 via-transparent to-amber-warm/10 opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
+              <div className="w-40 h-40 md:w-52 md:h-52 bg-white/40 backdrop-blur-3xl rounded-[3.5rem] flex items-center justify-center shadow-[0_60px_120px_-30px_rgba(123,146,255,0.2)] border border-white/60 animate-float relative overflow-hidden group intelligent-glow">
+                <div className="absolute inset-0 bg-gradient-to-tr from-ocean-blue/10 via-transparent to-amber-warm/10 opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
                 <Cat size={100} className="text-ocean-blue opacity-90 relative z-10 drop-shadow-xl group-hover:scale-110 transition-transform duration-700" />
                 
                 {/* Intelligent Scanning Effect */}
                 <motion.div 
                   animate={{ y: [-100, 300] }}
                   transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-                  className="absolute inset-x-0 h-px bg-gradient-to-r from-transparent via-sunset-orange/40 to-transparent z-20"
+                  className="absolute inset-x-0 h-px bg-gradient-to-r from-transparent via-ocean-blue/40 to-transparent z-20"
                 />
                 
                 {/* Floating Particles */}
@@ -568,7 +568,7 @@ export default function App() {
                   y: [0, -5, 0]
                 }}
                 transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }}
-                className="absolute -top-6 -right-6 bg-white p-6 rounded-[2rem] shadow-[0_30px_60px_-15px_rgba(212,165,165,0.3)] border border-white/80"
+                className="absolute -top-6 -right-6 bg-white p-6 rounded-[2rem] shadow-[0_30px_60px_-15px_rgba(123,146,255,0.2)] border border-white/80"
               >
                 <Heart size={32} className="text-coral-pink fill-coral-pink" />
               </motion.div>
@@ -581,27 +581,27 @@ export default function App() {
                 transition={{ delay: 0.3 }}
                 className="inline-flex items-center space-x-3 px-6 py-2.5 bg-white/40 backdrop-blur-md rounded-full border border-white/60 shadow-sm"
               >
-                <div className="w-2 h-2 bg-sunset-orange rounded-full animate-pulse shadow-[0_0_10px_rgba(163,177,138,0.5)]" />
-                <span className="text-[10px] font-black text-ocean-blue/40 uppercase tracking-[0.4em]">Next-Gen Psychological AI Sanctuary</span>
+                <div className="w-2 h-2 bg-ocean-blue rounded-full animate-pulse shadow-[0_0_10px_rgba(123,146,255,0.5)]" />
+                <span className="text-[10px] font-black text-ocean-blue/60 uppercase tracking-[0.4em]">Next-Gen Psychological AI Sanctuary</span>
               </motion.div>
               
               <motion.h1 
                 initial={{ opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5, duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
-                className="text-5xl md:text-7xl font-display font-bold tracking-tighter leading-[0.9] text-ocean-blue text-balance"
+                className="text-5xl md:text-7xl font-display font-bold tracking-tighter leading-[0.9] text-slate-800 text-balance"
               >
-                听见内心的<br />
-                <span className="italic warm-gradient-text font-serif font-normal px-4">深处回响</span>
+                探索潜意识边界<br />
+                <span className="italic warm-gradient-text font-serif font-normal px-4">重建内在秩序</span>
               </motion.h1>
               
               <motion.p 
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.7, duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
-                className="text-lg md:text-xl text-ocean-blue/40 font-medium max-w-2xl mx-auto leading-relaxed text-balance"
+                className="text-lg md:text-xl text-slate-500 font-medium max-w-2xl mx-auto leading-relaxed text-balance"
               >
-                SoulEcho 不仅仅是对话，它是您的数字避风港。结合 <span className="text-ocean-blue font-black underline decoration-sunset-orange/30 underline-offset-8">ISTDP</span> 深度动力学引导与 <span className="text-ocean-blue font-black underline decoration-coral-pink/30 underline-offset-8">PHQ-8</span> 临床标准，为您构建全方位的沉浸式评估体验。
+                SoulEcho 融合前沿多模态情感识别技术与 <span className="text-ocean-blue font-black underline decoration-ocean-blue/30 underline-offset-8">ISTDP</span> 动力学疗法，为您提供临床级的深度心理洞察。在绝对安全的数字空间中，直面真实的自我。
               </motion.p>
             </div>
 
@@ -624,7 +624,7 @@ export default function App() {
                 onMouseLeave={(e) => {
                   e.currentTarget.style.transform = `translate(0px, 0px) scale(1)`;
                 }}
-                className="btn-primary flex items-center group text-lg px-12 py-6 shadow-2xl shadow-sunset-orange/20 intelligent-glow transition-transform duration-200 ease-out"
+                className="btn-primary flex items-center group text-lg px-12 py-6 shadow-2xl shadow-ocean-blue/30 intelligent-glow transition-transform duration-200 ease-out"
               >
                 开启心灵之旅
                 <div className="ml-4 p-2 bg-white/20 rounded-xl group-hover:rotate-12 transition-transform duration-500">
@@ -640,7 +640,7 @@ export default function App() {
                   <div className="w-14 h-14 rounded-[1.2rem] bg-white/50 backdrop-blur-md border border-white/80 flex items-center justify-center text-ocean-blue group-hover:bg-ocean-blue group-hover:text-white transition-all duration-700 shadow-lg group-hover:shadow-ocean-blue/10">
                     <Activity size={20} />
                   </div>
-                  <span className="text-[9px] font-black text-ocean-blue/30 uppercase tracking-[0.3em]">健康档案</span>
+                  <span className="text-[9px] font-black text-ocean-blue/60 uppercase tracking-[0.3em]">健康档案</span>
                 </button>
                 
                 <button 
@@ -650,7 +650,7 @@ export default function App() {
                   <div className="w-14 h-14 rounded-[1.2rem] bg-white/50 backdrop-blur-md border border-white/80 flex items-center justify-center text-ocean-blue group-hover:bg-ocean-blue group-hover:text-white transition-all duration-700 shadow-lg group-hover:shadow-ocean-blue/10">
                     <ShieldCheck size={20} />
                   </div>
-                  <span className="text-[9px] font-black text-ocean-blue/30 uppercase tracking-[0.3em]">隐私承诺</span>
+                  <span className="text-[9px] font-black text-ocean-blue/60 uppercase tracking-[0.3em]">隐私承诺</span>
                 </button>
               </div>
             </motion.div>
@@ -661,8 +661,8 @@ export default function App() {
             <div className="col-span-12 md:col-span-8">
               <FeatureCard 
                 icon={Activity} 
-                title="多模态情感计算" 
-                desc="实时捕捉语音中的微小波动、语速变化与文本深层语义，为您构建动态、立体的心理画像。" 
+                title="多维情感解析引擎" 
+                desc="超越文字，实时分析语音语调、微表情与语义逻辑，捕捉那些被言语掩盖的真实情绪与潜意识信号。" 
                 color="bg-ocean-blue"
                 large
               />
@@ -670,24 +670,24 @@ export default function App() {
             <div className="col-span-12 md:col-span-4">
               <FeatureCard 
                 icon={Brain} 
-                title="ISTDP 深度引导" 
-                desc="识别潜意识防御，引导您直面核心情感。" 
+                title="动力学深度引导" 
+                desc="基于 ISTDP 核心逻辑，精准识别心理防御机制，引导您突破情感障碍，触达核心心理冲突。" 
                 color="bg-sunset-orange"
               />
             </div>
             <div className="col-span-12 md:col-span-4">
               <FeatureCard 
                 icon={Lock} 
-                title="端到端隐私" 
-                desc="您的隐私是我们的底线。所有对话均经过高强度加密处理。" 
+                title="银行级隐私安全" 
+                desc="采用端到端加密与去标识化处理技术，确保您的每一句倾诉都仅属于您自己。符合 HIPAA 国际标准。" 
                 color="bg-coral-pink"
               />
             </div>
             <div className="col-span-12 md:col-span-8">
               <FeatureCard 
                 icon={Sparkles} 
-                title="沉浸式疗愈体验" 
-                desc="结合环境音效与动态视觉，营造一个绝对安全、宁静的对话空间，让您的心灵得到真正的放松与释放。" 
+                title="沉浸式疗愈交互" 
+                desc="精心设计的视听环境与动态反馈，降低评估过程中的心理阻抗，在宁静的氛围中完成深度的自我探索。" 
                 color="bg-ocean-light"
                 large
               />
@@ -697,22 +697,22 @@ export default function App() {
           {/* Process Section */}
           <div className="max-w-5xl w-full mt-32 space-y-20">
             <div className="text-center space-y-4">
-              <div className="inline-flex items-center space-x-3 text-[10px] font-black text-sunset-orange uppercase tracking-[0.4em]">
-                <div className="w-6 h-px bg-sunset-orange/30" />
+              <div className="inline-flex items-center space-x-3 text-[10px] font-black text-ocean-blue uppercase tracking-[0.4em]">
+                <div className="w-6 h-px bg-ocean-blue/30" />
                 <span>How it Works</span>
-                <div className="w-6 h-px bg-sunset-orange/30" />
+                <div className="w-6 h-px bg-ocean-blue/30" />
               </div>
-              <h2 className="text-4xl md:text-6xl font-display font-bold tracking-tighter text-ocean-blue">
+              <h2 className="text-4xl md:text-6xl font-display font-bold tracking-tighter text-slate-800">
                 四步开启<span className="italic font-serif font-normal warm-gradient-text">重塑之旅</span>
               </h2>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
               {[
-                { step: '01', title: '建立连接', desc: '进入沉浸式对话空间，建立初步信任。', icon: MessageSquare },
-                { step: '02', title: '情感探索', desc: '在 ISTDP 引导下识别防御，触碰核心。', icon: Brain },
-                { step: '03', title: '多维评估', desc: '系统实时分析多模态数据，生成画像。', icon: Activity },
-                { step: '04', title: '成长建议', desc: '获取专业分级建议，开启后续支持。', icon: Zap }
+                { step: '01', title: '安全接入', desc: '建立高强度加密连接，在私密的数字化空间中开启探索。', icon: MessageSquare },
+                { step: '02', title: '深度共鸣', desc: '通过开放式对话与动力学引导，识别您的情感模式与防御。', icon: Brain },
+                { step: '03', title: '精准画像', desc: '整合语音、文本与生理反馈数据，生成多维心理健康报告。', icon: Activity },
+                { step: '04', title: '循证建议', desc: '根据评估结果提供个性化成长路径，对接专业后续干预。', icon: Zap }
               ].map((item, i) => (
                 <motion.div 
                   key={i}

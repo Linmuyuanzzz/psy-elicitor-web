@@ -2,16 +2,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ocean-blue: #265426;
-  --color-ocean-light: #3D6B3D;
-  --color-ocean-deep: #1A3A1A;
-  --color-amber-warm: #F4D35E;
-  --color-sunset-orange: #EE964B;
-  --color-coral-pink: #F95738;
-  --color-warm-beige: #FAF9F6;
-  --color-soft-bg: #FDFCFB;
-  --color-sage: #A8B5A2;
-  --color-peach: #FAD4C0;
+  --color-ocean-blue: #7B92FF;
+  --color-ocean-light: #A5B4FC;
+  --color-ocean-deep: #4F46E5;
+  --color-amber-warm: #FBCFE8;
+  --color-sunset-orange: #818CF8;
+  --color-coral-pink: #F472B6;
+  --color-warm-beige: #F8FAFC;
+  --color-soft-bg: #FFFFFF;
+  --color-sage: #C7D2FE;
+  --color-peach: #FCE7F3;
   
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Outfit", sans-serif;
@@ -22,20 +22,20 @@
 
 @layer base {
   body {
-    @apply bg-soft-bg text-ocean-blue antialiased selection:bg-peach/30;
+    @apply bg-soft-bg text-slate-700 antialiased selection:bg-ocean-light/30;
   }
   
   h1, h2, h3 {
-    @apply font-display font-semibold tracking-tight;
+    @apply font-display font-semibold tracking-tight text-slate-800;
   }
 }
 
 .atmosphere-bg {
   background: 
-    radial-gradient(circle at 0% 0%, rgba(250, 212, 192, 0.2) 0%, transparent 50%),
-    radial-gradient(circle at 100% 100%, rgba(168, 181, 162, 0.15) 0%, transparent 50%),
-    radial-gradient(circle at 50% 50%, rgba(244, 211, 94, 0.05) 0%, transparent 70%),
-    #FDFCFB;
+    radial-gradient(circle at 0% 0%, rgba(123, 146, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(165, 180, 252, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(251, 207, 232, 0.05) 0%, transparent 70%),
+    #FFFFFF;
   position: relative;
   overflow-x: hidden;
 }
@@ -45,17 +45,17 @@
   position: absolute;
   inset: 0;
   background: 
-    radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(238, 150, 75, 0.03), transparent 40%);
+    radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(123, 146, 255, 0.04), transparent 40%);
   pointer-events: none;
   z-index: 0;
 }
 
 .glass-card {
-  @apply bg-white/60 backdrop-blur-[32px] border border-white/80 shadow-[0_32px_64px_-16px_rgba(38,84,38,0.05)];
+  @apply bg-white/70 backdrop-blur-[32px] border border-white/80 shadow-[0_32px_64px_-16px_rgba(123,146,255,0.1)];
 }
 
 .glass-card-hover {
-  @apply hover:bg-white/80 hover:shadow-[0_48px_96px_-24px_rgba(38,84,38,0.08)] hover:-translate-y-1.5 transition-all duration-700 ease-expo;
+  @apply hover:bg-white/90 hover:shadow-[0_48px_96px_-24px_rgba(123,146,255,0.15)] hover:-translate-y-1.5 transition-all duration-700 ease-expo;
 }
 
 .intelligent-glow {
@@ -66,7 +66,7 @@
   content: '';
   position: absolute;
   inset: -2px;
-  background: linear-gradient(45deg, var(--color-sunset-orange), var(--color-amber-warm), var(--color-peach));
+  background: linear-gradient(45deg, var(--color-ocean-blue), var(--color-ocean-light), var(--color-amber-warm));
   border-radius: inherit;
   z-index: -1;
   opacity: 0;
@@ -75,7 +75,7 @@
 }
 
 .intelligent-glow:hover::before {
-  opacity: 0.4;
+  opacity: 0.3;
 }
 
 .atmosphere-bg::before {
@@ -115,7 +115,7 @@
 }
 
 .btn-primary {
-  @apply bg-ocean-blue text-white rounded-[2rem] px-12 py-6 font-black text-sm tracking-[0.2em] uppercase transition-all duration-700 hover:shadow-[0_40px_80px_-20px_rgba(238,150,75,0.3)] hover:scale-105 active:scale-95 relative overflow-hidden;
+  @apply bg-gradient-to-r from-ocean-blue to-ocean-deep text-white rounded-[2rem] px-12 py-6 font-black text-sm tracking-[0.2em] uppercase transition-all duration-700 hover:shadow-[0_40px_80px_-20px_rgba(123,146,255,0.4)] hover:scale-105 active:scale-95 relative overflow-hidden;
 }
 
 .btn-primary::after {
