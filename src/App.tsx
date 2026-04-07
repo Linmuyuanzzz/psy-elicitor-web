@@ -591,8 +591,8 @@ export default function App() {
                 transition={{ delay: 0.5, duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
                 className="text-5xl md:text-7xl font-display font-bold tracking-tighter leading-[0.9] text-slate-800 text-balance"
               >
-                探索潜意识边界<br />
-                <span className="italic warm-gradient-text font-serif font-normal px-4">重建内在秩序</span>
+                听见内心的<br />
+                <span className="italic warm-gradient-text font-serif font-normal px-4">深处回响</span>
               </motion.h1>
               
               <motion.p 
@@ -601,7 +601,7 @@ export default function App() {
                 transition={{ delay: 0.7, duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
                 className="text-lg md:text-xl text-slate-500 font-medium max-w-2xl mx-auto leading-relaxed text-balance"
               >
-                SoulEcho 融合前沿多模态情感识别技术与 <span className="text-ocean-blue font-black underline decoration-ocean-blue/30 underline-offset-8">ISTDP</span> 动力学疗法，为您提供临床级的深度心理洞察。在绝对安全的数字空间中，直面真实的自我。
+                SoulEcho 不仅仅是对话，它是您的数字避风港。结合 <span className="text-ocean-blue font-black underline decoration-ocean-blue/30 underline-offset-8">ISTDP</span> 深度动力学引导与 <span className="text-ocean-blue font-black underline decoration-ocean-light/30 underline-offset-8">PHQ-8</span> 临床标准，为您构建全方位的沉浸式评估体验。
               </motion.p>
             </div>
 
@@ -661,8 +661,8 @@ export default function App() {
             <div className="col-span-12 md:col-span-8">
               <FeatureCard 
                 icon={Activity} 
-                title="多维情感解析引擎" 
-                desc="超越文字，实时分析语音语调、微表情与语义逻辑，捕捉那些被言语掩盖的真实情绪与潜意识信号。" 
+                title="多模态情感计算" 
+                desc="实时捕捉语音中的微小波动、语速变化与文本深层语义，为您构建动态、立体的心理画像。" 
                 color="bg-ocean-blue"
                 large
               />
@@ -670,24 +670,24 @@ export default function App() {
             <div className="col-span-12 md:col-span-4">
               <FeatureCard 
                 icon={Brain} 
-                title="动力学深度引导" 
-                desc="基于 ISTDP 核心逻辑，精准识别心理防御机制，引导您突破情感障碍，触达核心心理冲突。" 
+                title="ISTDP 深度引导" 
+                desc="识别潜意识防御，引导您直面核心情感。" 
                 color="bg-sunset-orange"
               />
             </div>
             <div className="col-span-12 md:col-span-4">
               <FeatureCard 
                 icon={Lock} 
-                title="银行级隐私安全" 
-                desc="采用端到端加密与去标识化处理技术，确保您的每一句倾诉都仅属于您自己。符合 HIPAA 国际标准。" 
+                title="端到端隐私" 
+                desc="您的隐私是我们的底线。所有对话均经过高强度加密处理。" 
                 color="bg-coral-pink"
               />
             </div>
             <div className="col-span-12 md:col-span-8">
               <FeatureCard 
                 icon={Sparkles} 
-                title="沉浸式疗愈交互" 
-                desc="精心设计的视听环境与动态反馈，降低评估过程中的心理阻抗，在宁静的氛围中完成深度的自我探索。" 
+                title="沉浸式疗愈体验" 
+                desc="结合环境音效与动态视觉，营造一个绝对安全、宁静的对话空间，让您的心灵得到真正的放松与释放。" 
                 color="bg-ocean-light"
                 large
               />
@@ -709,10 +709,10 @@ export default function App() {
 
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
               {[
-                { step: '01', title: '安全接入', desc: '建立高强度加密连接，在私密的数字化空间中开启探索。', icon: MessageSquare },
-                { step: '02', title: '深度共鸣', desc: '通过开放式对话与动力学引导，识别您的情感模式与防御。', icon: Brain },
-                { step: '03', title: '精准画像', desc: '整合语音、文本与生理反馈数据，生成多维心理健康报告。', icon: Activity },
-                { step: '04', title: '循证建议', desc: '根据评估结果提供个性化成长路径，对接专业后续干预。', icon: Zap }
+                { step: '01', title: '建立连接', desc: '进入沉浸式对话空间，建立初步信任。', icon: MessageSquare },
+                { step: '02', title: '情感探索', desc: '在 ISTDP 引导下识别防御，触碰核心。', icon: Brain },
+                { step: '03', title: '多维评估', desc: '系统实时分析多模态数据，生成画像。', icon: Activity },
+                { step: '04', title: '成长建议', desc: '获取专业分级建议，开启后续支持。', icon: Zap }
               ].map((item, i) => (
                 <motion.div 
                   key={i}
@@ -1273,18 +1273,18 @@ export default function App() {
           </div>
 
           {/* Input Area */}
-          <div className="p-12 md:p-24 pt-0 relative z-40">
+          <div className="px-8 md:px-20 pb-10 pt-0 relative z-40">
             <div className={cn(
-              "max-w-6xl mx-auto glass-card rounded-[5rem] p-8 flex flex-col space-y-8 transition-all duration-1000 relative",
-              isRecording ? "glow-sunset border-sunset-orange/40 scale-[1.03] bg-white/80" : "glow-ocean border-white/90"
+              "max-w-5xl mx-auto glass-card rounded-[3rem] p-4 md:p-6 flex flex-col space-y-6 transition-all duration-1000 relative",
+              isRecording ? "glow-sunset border-sunset-orange/40 scale-[1.02] bg-white/80" : "glow-ocean border-white/90"
             )}>
               {isRecording && (
-                <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-full max-w-xl">
+                <div className="absolute -top-16 left-1/2 -translate-x-1/2 w-full max-w-lg">
                   <Waveform isRecording={isRecording} />
                 </div>
               )}
               
-              <div className="flex items-center space-x-8">
+              <div className="flex items-center space-x-6">
                 <motion.button 
                   whileHover={{ scale: 1.05, rotate: 5 }}
                   whileTap={{ scale: 0.95 }}
@@ -1294,7 +1294,7 @@ export default function App() {
                   onTouchStart={startRecording}
                   onTouchEnd={stopRecording}
                   className={cn(
-                    "w-24 h-24 rounded-[3rem] flex items-center justify-center transition-all duration-700 shadow-2xl relative group overflow-hidden",
+                    "w-16 h-16 md:w-20 md:h-20 rounded-[2rem] flex items-center justify-center transition-all duration-700 shadow-2xl relative group overflow-hidden",
                     isRecording ? "bg-sunset-orange text-white shadow-sunset-orange/40" : "bg-ocean-blue/5 text-ocean-blue hover:bg-ocean-blue/10"
                   )}
                 >
@@ -1302,7 +1302,7 @@ export default function App() {
                     "absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-700",
                     isRecording && "hidden"
                   )} />
-                  <Mic size={40} className={cn("relative z-10", isRecording ? "animate-pulse" : "")} />
+                  <Mic size={28} className={cn("relative z-10", isRecording ? "animate-pulse" : "")} />
                 </motion.button>
                 
                 <div className="flex-1 relative">
@@ -1312,15 +1312,15 @@ export default function App() {
                     onChange={(e) => setInputText(e.target.value)}
                     onKeyPress={(e) => e.key === 'Enter' && handleSend(inputText)}
                     placeholder={isRecording ? "正在倾听您的声音..." : "在这里倾诉您的真实感受..."}
-                    className="w-full bg-transparent border-none outline-none text-3xl text-ocean-blue placeholder:text-ocean-blue/10 px-6 font-medium tracking-tighter"
+                    className="w-full bg-transparent border-none outline-none text-xl md:text-2xl text-ocean-blue placeholder:text-ocean-blue/10 px-4 font-medium tracking-tighter"
                   />
                   {!inputText && !isRecording && (
                     <motion.div 
                       animate={{ opacity: [0.1, 0.4, 0.1], scale: [1, 1.2, 1] }}
                       transition={{ repeat: Infinity, duration: 4 }}
-                      className="absolute right-6 top-1/2 -translate-y-1/2 pointer-events-none"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none"
                     >
-                      <Sparkles size={24} className="text-ocean-blue/10" />
+                      <Sparkles size={20} className="text-ocean-blue/10" />
                     </motion.div>
                   )}
                 </div>
@@ -1331,17 +1331,17 @@ export default function App() {
                   onClick={() => handleSend(inputText)}
                   disabled={!inputText.trim() || isTyping}
                   className={cn(
-                    "w-24 h-24 rounded-[3rem] flex items-center justify-center transition-all duration-700 shadow-2xl relative group overflow-hidden",
+                    "w-16 h-16 md:w-20 md:h-20 rounded-[2rem] flex items-center justify-center transition-all duration-700 shadow-2xl relative group overflow-hidden",
                     inputText.trim() ? "bg-ocean-blue text-white shadow-ocean-blue/30" : "bg-ocean-blue/5 text-ocean-blue/10"
                   )}
                 >
                   <div className="absolute inset-0 bg-white/10 translate-x-full group-hover:translate-x-0 transition-transform duration-700" />
-                  <Send size={40} className="relative z-10" />
+                  <Send size={28} className="relative z-10" />
                 </motion.button>
               </div>
             </div>
             
-            <div className="flex items-center justify-center space-x-12 mt-12">
+            <div className="flex items-center justify-center space-x-10 mt-8">
               <div className="flex items-center space-x-4 text-[11px] font-black text-ocean-blue/15 uppercase tracking-[0.5em]">
                 <Activity size={16} />
                 <span>Real-time Acoustic Analysis</span>
@@ -1758,11 +1758,14 @@ export default function App() {
               </div>
               <div className="h-96 w-full">
                 <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={userProfile.history.map(h => ({
-                    date: new Date(h.timestamp).toLocaleDateString('zh-CN', { month: 'short', day: 'numeric' }),
-                    score: h.phq8Score,
-                    fullDate: new Date(h.timestamp).toLocaleString()
-                  }))}>
+                  <LineChart 
+                    data={userProfile.history.map(h => ({
+                      date: new Date(h.timestamp).toLocaleDateString('zh-CN', { month: 'short', day: 'numeric' }),
+                      score: h.phq8Score,
+                      fullDate: new Date(h.timestamp).toLocaleString()
+                    }))}
+                    margin={{ top: 20, right: 40, left: 0, bottom: 20 }}
+                  >
                     <defs>
                       <linearGradient id="lineGradient" x1="0" y1="0" x2="1" y2="0">
                         <stop offset="0%" stopColor="#007791" />
